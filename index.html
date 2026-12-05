@@ -893,22 +893,26 @@
         </div>
     </section>
 
-    <section id="booking" class="py-20 max-w-4xl mx-auto px-4 relative z-10">
-        <div class="text-center mb-10"><h2 class="text-3xl md:text-4xl font-black font-lucky text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 uppercase tracking-widest" data-i18n="form_title">ĐẶT PHÒNG NHANH</h2></div>
+<section id="booking" class="py-20 max-w-4xl mx-auto px-4 relative z-10 scroll-mt-24 md:scroll-mt-28">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-black font-lucky text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-300 to-emerald-300 uppercase tracking-widest drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]" data-i18n="form_title">
+                ĐẶT PHÒNG NHANH
+            </h2>
+        </div>
         <form onsubmit="handleBooking(event)" class="space-y-6">
             <div class="grid grid-cols-2 gap-4">
                 <div class="col-span-2 md:col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_name">Tên của bạn</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_name">Tên của bạn</label>
                     <input type="text" id="name" required placeholder="Nguyễn Văn A" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-rose-950 shadow-sm text-sm md:text-base">
                 </div>
                 
                 <div class="col-span-2 md:col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_phone">Số điện thoại</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_phone">Số điện thoại</label>
                     <input type="tel" id="phone" required placeholder="090xxxxxxx" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-rose-950 shadow-sm text-sm md:text-base">
                 </div>
 
                 <div class="col-span-2 md:col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_room">Hạng phòng</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_room">Hạng phòng</label>
                     <select id="room" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-rose-950 shadow-sm text-sm md:text-base">
                         <option class="bg-white text-rose-950" value="Phòng Đôi Tiết Kiệm" data-i18n="opt_r1">Phòng Đôi Tiết Kiệm (2 người)</option>
                         <option class="bg-white text-rose-950" value="Phòng Đôi Tiêu Chuẩn" data-i18n="opt_r2">Phòng Đôi Tiêu Chuẩn (2 người)</option>
@@ -918,7 +922,7 @@
                 </div>
 
                 <div class="col-span-2 md:col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_pets">Mang theo vật nuôi?</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_pets">Mang theo vật nuôi?</label>
                     <select id="pets" onchange="checkPets()" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none font-bold text-rose-950 shadow-sm text-sm md:text-base">
                         <option class="bg-white text-rose-950" value="no" data-i18n="opt_pet_no">Không mang theo</option>
                         <option class="bg-white text-rose-950" value="yes" data-i18n="opt_pet_yes">Có mang theo</option>
@@ -926,12 +930,12 @@
                 </div>
 
                 <div class="col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_checkin">Ngày nhận phòng</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_checkin">Ngày nhận phòng</label>
                     <input type="text" id="checkin" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-rose-950 shadow-sm text-sm md:text-base">
                 </div>
                 
                 <div class="col-span-1">
-                    <label class="text-[10px] font-black uppercase text-rose-950/50 ml-2 tracking-wider" data-i18n="f_checkout">Ngày trả phòng</label>
+                    <label class="text-[10px] font-black uppercase text-amber-100/90 ml-2 tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" data-i18n="f_checkout">Ngày trả phòng</label>
                     <input type="text" id="checkout" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-rose-950 shadow-sm text-sm md:text-base">
                 </div>
 
@@ -944,7 +948,7 @@
                 XÁC NHẬN & MỞ CHAT ZALO*
             </button>
 
-            <p class="text-[10px] md:text-[11px] text-rose-950/60 mt-4 text-center italic leading-relaxed" data-i18n="f_note">
+            <p class="text-[11px] md:text-xs text-amber-100/85 mt-4 text-center italic leading-relaxed drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]" data-i18n="f_note">
                 (*) Sau khi nhấn, thông tin đã được tự động sao chép.<br>Bạn chỉ cần 'Dán' (Paste) vào ô chat Zalo khách sạn.
             </p>
         </form>
