@@ -304,29 +304,32 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
+    gap: 5px;
+    padding: 3px 9px;
     margin-right: 8px;
-    border-radius: 9999px;
+    border-radius: 14px;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(76, 5, 25, 0.95));
     border: 1px solid rgba(253, 224, 71, 0.55);
     box-shadow: -8px 0 14px rgba(15, 23, 42, 0.65), 0 2px 6px rgba(0, 0, 0, 0.35);
     color: #fef08a;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.02em;
     white-space: nowrap;
+    line-height: 1.15;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .countdown-pill {
+        border-radius: 9999px;
         padding: 4px 14px;
         margin-right: 16px;
         font-size: 12px;
         gap: 8px;
+        line-height: 1.2;
     }
 }
-
+        
 .santa-sleigh-track {
     display: flex;
     align-items: center;
@@ -581,12 +584,18 @@
         </div>
 
         <!-- Widget đếm ngược ghim góc trên cùng bên phải -->
-        <div id="holiday-countdown" class="countdown-pill" title="Đếm ngược kỳ nghỉ lễ tại Hạ Linh Hotel">
-            <span id="cd-icon" class="inline-flex items-center"></span>
-            <span id="cd-label" class="hidden sm:inline text-amber-100 font-semibold">Noel:</span>
-            <span id="cd-timer" class="text-yellow-300 tabular-nums">--N --G</span>
-        </div>
-    </div>
+<div id="holiday-countdown" class="countdown-pill" title="Đếm ngược kỳ nghỉ lễ tại Hạ Linh Hotel">
+    <span id="cd-icon" class="inline-flex items-center"></span>
+    <span id="cd-label" class="hidden sm:inline text-amber-100 font-semibold">Noel:</span>
+    <span id="cd-timer" class="text-yellow-300 tabular-nums">
+        <span class="hidden sm:inline">-- Ngày --:--:--</span>
+        <span class="sm:hidden flex flex-col items-center leading-tight">
+            <span>--N</span>
+            <span>--:--:--</span>
+        </span>
+    </span>
+</div>
+        
         <!-- Thanh menu gương mờ đồng bộ -->
 <nav class="header-glass">
     <div class="max-w-7xl mx-auto px-4 flex justify-between h-16 md:h-20 items-center">
@@ -1361,7 +1370,7 @@
 
             requestAnimationFrame(tick);
         })();
-// Bộ đếm ngược tự động chuyển mốc: Noel -> Tết Tây -> Tết Nguyên Đán
+// Bộ đếm ngược tự động chuyển mốc: Noel -> Tết Tây -> Tết Nguyên Đán (hỗ trợ VI / EN)
 (function initHolidayCountdown() {
     const iconEl = document.getElementById('cd-icon');
     const labelEl = document.getElementById('cd-label');
@@ -1375,24 +1384,45 @@
     };
 
     const milestones = [
-        { name: 'Noel:', date: new Date('2026-12-25T00:00:00+07:00').getTime(), icon: svgs.noel },
-        { name: 'Tết Tây:', date: new Date('2027-01-01T00:00:00+07:00').getTime(), icon: svgs.newyear },
-        { name: 'Tết Ta:', date: new Date('2027-02-06T00:00:00+07:00').getTime(), icon: svgs.tet }
+        {
+            key: 'noel',
+            viName: 'Noel:',
+            enName: 'Xmas:',
+            date: new Date('2026-12-25T00:00:00+07:00').getTime(),
+            icon: svgs.noel
+        },
+        {
+            key: 'newyear',
+            viName: 'Tết Tây:',
+            enName: 'New Year:',
+            date: new Date('2027-01-01T00:00:00+07:00').getTime(),
+            icon: svgs.newyear
+        },
+        {
+            key: 'tet',
+            viName: 'Tết Ta:',
+            enName: 'Lunar New Year:',
+            date: new Date('2027-02-06T00:00:00+07:00').getTime(),
+            icon: svgs.tet
+        }
     ];
 
-    let currentIconKey = '';
+    let currentKey = '';
+    let currentLangCache = '';
 
     function updateCountdown() {
+        const lang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'vi';
         const now = Date.now();
         const target = milestones.find(m => m.date > now);
 
         if (!target) {
-            labelEl.textContent = 'Chúc Mừng Năm Mới!';
-            timerEl.textContent = '2027';
-            if (currentIconKey !== 'tet') {
+            if (currentKey !== 'done' || currentLangCache !== lang) {
                 iconEl.innerHTML = svgs.tet;
-                currentIconKey = 'tet';
+                labelEl.textContent = lang === 'en' ? 'Happy New Year!' : 'Chúc Mừng Năm Mới!';
+                currentKey = 'done';
+                currentLangCache = lang;
             }
+            timerEl.innerHTML = `<span class="hidden sm:inline">2027</span><span class="sm:hidden">2027</span>`;
             return;
         }
 
@@ -1402,17 +1432,25 @@
         const mins = Math.floor((diff / (1000 * 60)) % 60);
         const secs = Math.floor((diff / 1000) % 60);
 
-        if (currentIconKey !== target.name) {
+        if (currentKey !== target.key || currentLangCache !== lang) {
             iconEl.innerHTML = target.icon;
-            labelEl.textContent = target.name;
-            currentIconKey = target.name;
+            labelEl.textContent = lang === 'en' ? target.enName : target.viName;
+            currentKey = target.key;
+            currentLangCache = lang;
         }
 
-        const isMobile = window.innerWidth < 640;
         const pad = n => String(n).padStart(2, '0');
-        timerEl.textContent = isMobile
-            ? `${days}N ${pad(hours)}G`
-            : `${days}N ${pad(hours)}G ${pad(mins)}P ${pad(secs)}S`;
+        const clock = `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+        const dayWord = lang === 'en' ? 'Day' : 'Ngày';
+        const mobileDaySuffix = lang === 'en' ? 'D' : 'N';
+
+        timerEl.innerHTML = `
+            <span class="hidden sm:inline">${days} ${dayWord} ${clock}</span>
+            <span class="sm:hidden flex flex-col items-center leading-tight">
+                <span>${days}${mobileDaySuffix}</span>
+                <span>${clock}</span>
+            </span>
+        `;
     }
 
     updateCountdown();
